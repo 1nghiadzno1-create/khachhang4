@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Màn hình Khách hàng - MINI STORE</title>
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><i class="fas fa-shopping-cart" style="margin-right: 8px;"></i>MINI STORE POS PRO</div>
+            <div class="order-id" id="display-order-id">Order ID: --</div>
+        </header>
+
+        <main>
+            <section id="view-cart" class="view-panel">
+                <h2>GIỎ HÀNG CỦA BẠN</h2>
+                <div class="cart-container">
+                    <ul id="cart-list">
+                        <li class="empty-msg">Chưa có sản phẩm nào...</li>
+                    </ul>
+                </div>
+                <div class="total-box">
+                    <span>Tổng hóa đơn:</span>
+                    <span class="price-text" id="display-total">0đ</span>
+                </div>
+            </section>
+
+            <section id="view-ask-info" class="view-panel hidden">
+                <div class="popup-box">
+                    <div class="gift-icon-container">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h2>TÍCH ĐIỂM THÀNH VIÊN</h2>
+                    <p class="popup-desc">Bạn có muốn lưu lại thông tin đơn hàng này để tích điểm đổi quà và nhận ưu đãi đặc biệt cho lần mua sắm tiếp theo không?</p>
+                    
+                    <div class="ai-notice-box">
+                        <div class="ai-badge">
+                            <i class="fas fa-robot"></i>
+                            <span>HỆ THỐNG AI CAMERA</span>
+                        </div>
+                        <p class="ai-desc">Chúng tôi sử dụng <strong>Camera AI nhận diện khuôn mặt</strong> tại quầy để tự động xác định danh tính thành viên, giúp tích điểm nhanh chóng mà không cần đọc số điện thoại hay mang theo thẻ cứng.</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="btn-no" class="btn btn-outline">KHÔNG CẦN</button>
+                        <button id="btn-yes" class="btn btn-primary">CÓ, TÍCH ĐIỂM</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-payment" class="view-panel hidden">
+                <h2><i class="fas fa-money-check-alt" style="margin-right: 8px; color: #ff9900;"></i>CHỌN PHƯƠNG THỨC THANH TOÁN</h2>
+                <div class="total-box center-text">
+                    <span>Cần thanh toán:</span>
+                    <span class="price-text highlight" id="display-final-total">0đ</span>
+                </div>
+                <div class="payment-methods">
+                    <div class="pay-card" id="btn-cash">
+                        <div class="icon"><i class="fas fa-money-bill-wave" style="color: #2ec4b6;"></i></div>
+                        <h3>TIỀN MẶT</h3>
+                        <p>Thanh toán tại quầy</p>
+                    </div>
+                    <div class="pay-card" id="btn-qr">
+                        <div class="icon"><i class="fas fa-qrcode" style="color: #ff9900;"></i></div>
+                        <h3>QUÉT MÃ QR</h3>
+                        <p>Chuyển khoản nhanh</p>
+                        <div id="qr-display" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="java/customer.js"></script>
+</body>
+
+</html>
